@@ -18,7 +18,8 @@
   },
   "homepage": "https://github.com/raujimenez/discord_unwrapped#readme",
   "dependencies": {
-    "discord.js": "^13.5.0",
-    "dotenv": "^10.0.0"
+    "discord.js": "^13.17.1",
+    "dotenv": "^10.0.0",
+    "mongodb": "^7.10.0"
   }
 }

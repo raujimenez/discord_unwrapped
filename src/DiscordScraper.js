@@ -57,13 +57,12 @@ client.on("messageCreate", async (message) => {
           );
           message.reply(`finished storing ${channelMessagesSize}`);
         } else {
-          for (let [id, message] of messages) {
-            console.log(JSON.stringify(message));
-            console.log(`Snowflake=${nextSnowflake} messageID=${id}`);
+          for (const id of messages.keys()) {
             nextSnowflake =
               BigInt(nextSnowflake) > BigInt(id) ? id : nextSnowflake;
-            await databaseService.saveMessage(message);
           }
+          // one bulk upsert per batch of up to 100 messages
+          await databaseService.saveMessages(messages.values());
         }
       }
       await databaseService.closeConnection();
